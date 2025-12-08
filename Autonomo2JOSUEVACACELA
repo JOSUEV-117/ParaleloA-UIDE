@@ -1,0 +1,76 @@
+import 
+import random
+import sys
+"""Importamos las librerias a utilizar"""
+
+pygame.init()
+
+ANCHO, ALTO = 800, 600
+VENTANA = pygame.display.set_mode((ANCHO, ALTO))
+pygame.display.set_caption("Atari Pong")
+BLANCO = (255, 255, 255)
+NEGRO = (0, 0, 0)
+GRIS = (100, 100, 100)
+FUENTE = pygame.font.SysFont("Arial", 36)
+FUENTE_TITULO = pygame.font.SysFont("Arial", 60)
+"""Agregamos las variables que vamos a utilizar"""
+
+def texto_centrado(texto, y, font=FUENTE):
+    render = font.render(texto, True, BLANCO)
+    VENTANA.blit(render, (ANCHO // 2 - render.get_width() // 2, y))
+"""Creamos la pantalla incial"""
+
+def boton(x, y, w, h, texto):
+    mouse = pygame.mouse.get_pos()
+    click = pygame.mouse.get_pressed()
+
+    if x < mouse[0] < x + w and y < mouse[1] < y + h:
+        color = BLANCO
+        if click[0] == 1:
+            return True
+    else:
+        color = GRIS
+
+    pygame.draw.rect(VENTANA, color, (x, y, w, h))
+    render = FUENTE.render(texto, True, NEGRO)
+    VENTANA.blit(render, (x + w/2 - render.get_width()/2, y + 10))
+
+    return False
+"""establecemos el boton central para iniciar el juego"""
+
+def menu_principal():
+    while True:
+        VENTANA.fill(NEGRO)
+        texto_centrado("Atari Pong", 100, FUENTE_TITULO)
+        iniciar = boton(ANCHO//2 - 150, 300, 300, 60, "INICIAR")
+        pygame.display.flip()
+
+        for e in pygame.event.get():
+            if e.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+        if iniciar:
+            return
+"""Creamos la funcion de la pantalla principal"""
+
+def menu_si_no(pregunta):
+    seleccion = None
+    while seleccion is None:
+        VENTANA.fill(NEGRO)
+        texto_centrado(pregunta, 200)
+        texto_centrado("Presiona S para SI", 300)
+        texto_centrado("Presiona N para NO", 350)
+        pygame.display.flip()
+
+        for e in pygame.event.get():
+            if e.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            if e.type == pygame.KEYDOWN:
+                if e.key == pygame.K_s:
+                    seleccion = True
+                elif e.key == pygame.K_n:
+                    seleccion = False
+    return seleccion
+"""Creamos la funcion del menu de controles"""
